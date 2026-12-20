@@ -84,6 +84,16 @@ if (! function_exists('get')) {
     }
 }
 
+if (! function_exists('esc')) {
+    /**
+     * Escape user input for use in html (without double-escaping what already was, like draft names)
+     */
+    function esc(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8', false);
+    }
+}
+
 if (! function_exists('url')) {
     function url($uri): string
     {

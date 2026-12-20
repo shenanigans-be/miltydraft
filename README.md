@@ -41,6 +41,16 @@ You only need to trust that authority once: it's stored in the `caddy-data` Dock
 
 If you ever remove the volume (e.g. `docker compose down -v`), a new certificate authority is generated and you'll need to repeat these steps.
 
+### Cleaning up old drafts
+
+Drafts are deleted when they're 2 years old. From 18 months onwards, the draft page shows a warning with the deletion date and a link to download a report.
+
+The actual deleting is done by a script that should be run daily by a scheduled task:
+
+`docker compose exec app php bin/delete-expired-drafts.php`
+
+Add `--dry-run` to list the drafts that would be deleted, without deleting anything.
+
 ### Libraries and Dependencies
 
 Frontend runs on vanilla JS/jQuery (I'm aware jQuery is a bit of a blast from the past at this point; sue me and/or change it and PR me if you want) and the Back-end is vanilla PHP.

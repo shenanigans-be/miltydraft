@@ -42,6 +42,9 @@ final class Application
 
         http_response_code($response->code);
         header('Content-type: ' . $response->getContentType());
+        foreach ($response->getHeaders() as $name => $value) {
+            header($name . ': ' . $value);
+        }
         echo $response->getBody();
         exit;
     }

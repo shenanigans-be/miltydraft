@@ -14,4 +14,12 @@ abstract class HttpResponse
 
     abstract public function getBody(): string;
     abstract public function getContentType(): string;
+
+    /**
+     * @return array<string, string>
+     */
+    public function getHeaders(): array
+    {
+        return [];
+    }
 }

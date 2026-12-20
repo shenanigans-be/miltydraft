@@ -33,6 +33,36 @@ class HandleViewDraftRequestTest extends RequestHandlerTestCase
         $this->assertNotSame(HtmlResponse::CONTENT_TYPE, $response->code);
     }
 
+    private function viewDraftCreatedOn(\DateTimeImmutable $createdOn): string
+    {
+        // the date is part of the id, so replace the regular test draft (and have that one cleaned up instead)
+        app()->repository->delete($this->testDraft->id);
+        $this->testDraft->id = $createdOn->format('Ymd') . '_' . bin2hex(random_bytes(8));
+        app()->repository->save($this->testDraft);
+
+        return $this->handleRequest(['id' => $this->testDraft->id])->getBody();
+    }
+
+    #[Test]
+    public function itWarnsThatOldDraftsWillBeDeleted(): void
+    {
+        $createdOn = new \DateTimeImmutable('today -19 months');
+
+        $html = $this->viewDraftCreatedOn($createdOn);
+
+        $this->assertStringContainsString('class="deletion-warning"', $html);
+        $this->assertStringContainsString($createdOn->modify('+2 years')->format('F j, Y'), $html);
+        $this->assertStringContainsString('d/' . $this->testDraft->id . '/report"', $html);
+    }
+
+    #[Test]
+    public function itDoesntWarnAboutRecentDrafts(): void
+    {
+        $html = $this->viewDraftCreatedOn(new \DateTimeImmutable('today -17 months'));
+
+        $this->assertStringNotContainsString('deletion-warning', $html);
+    }
+
     #[Test]
     public function itShowsAnErrorPageWhenDraftIsNotFound(): void
     {

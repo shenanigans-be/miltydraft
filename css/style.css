@@ -1427,6 +1427,14 @@ strong {
   border: 2px solid rgba(22, 35, 44, 0.2);
 }
 
+p.deletion-warning {
+  background-color: rgba(234, 210, 62, 0.3);
+  padding: 20px;
+  margin-bottom: 40px;
+  border: 2px solid #ead23e;
+  text-align: center;
+}
+
 .alliance_team {
   margin-bottom: 1.5em;
 }
@@ -1554,7 +1562,7 @@ strong {
 }
 
 @media print {
-  h1, h2, .map-layout-title, .tts-map-string-title, nav, .map-layout-selector, #tts-string, .help, .zoom, .print-button {
+  h1, h2, .map-layout-title, .tts-map-string-title, nav, .map-layout-selector, #tts-string, .help, .zoom, .print-button, .deletion-warning {
     display: none !important;
   }
   .map-container, #tabs {

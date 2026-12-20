@@ -1,5 +1,6 @@
 <?php
     /** @var \App\Draft\Draft $draft */
+    /** @var ?\DateTimeImmutable $deletedOn */
 ?>
 
 <!DOCTYPE html>
@@ -30,6 +31,15 @@
     <div class="container">
         <h1><?= $draft->settings->name ?></h1>
         <h2>Milty Draft</h2>
+
+        <?php if ($deletedOn != null) : ?>
+            <div class="content-wrap">
+                <p class="deletion-warning">
+                    This draft is more than 18 months old. It will be deleted on <strong><?= $deletedOn->format('F j, Y') ?></strong>.
+                    Want to keep it? <a href="<?= url('d/' . $draft->id . '/report') ?>">Download a report</a> with everything that happened.
+                </p>
+            </div>
+        <?php endif; ?>
 
         <div id="tabs">
             <nav>

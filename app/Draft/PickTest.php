@@ -47,4 +47,21 @@ class PickTest extends TestCase
         $this->assertSame($pick->category->value, $pickData['category']);
         $this->assertSame($pick->playerId->value, $pickData['player']);
     }
+
+    public static function descriptions(): iterable
+    {
+        yield 'faction' => ['faction', 'The Xxcha Kingdom', 'The Xxcha Kingdom'];
+        yield 'slice' => ['slice', '0', 'Slice 1'];
+        yield 'speaker' => ['position', '0', 'Speaker'];
+        yield 'other position' => ['position', '2', '3rd position'];
+    }
+
+    #[Test]
+    #[DataProvider('descriptions')]
+    public function itDescribesWhatWasPicked(string $category, string $value, string $expected): void
+    {
+        $pick = Pick::fromJson(['player' => '1234', 'category' => $category, 'value' => $value]);
+
+        $this->assertSame($expected, $pick->description());
+    }
 }

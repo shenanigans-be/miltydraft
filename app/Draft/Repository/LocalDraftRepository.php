@@ -43,4 +43,19 @@ class LocalDraftRepository implements DraftRepository
     {
         unlink($this->pathToDraft($id));
     }
+
+    public function deleteMany(array $ids): void
+    {
+        foreach ($ids as $id) {
+            $this->delete($id);
+        }
+    }
+
+    public function listIds(): array
+    {
+        return array_map(
+            fn (string $path) => substr(basename($path, '.json'), strlen('draft_')),
+            glob($this->pathToDraft('*')),
+        );
+    }
 }

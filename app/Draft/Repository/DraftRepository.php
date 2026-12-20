@@ -11,4 +11,14 @@ interface DraftRepository
     public function load(string $id): Draft;
     public function save(Draft $draft);
     public function delete(string $id);
+
+    /**
+     * @param array<string> $ids
+     */
+    public function deleteMany(array $ids): void;
+
+    /**
+     * @return array<string>
+     */
+    public function listIds(): array;
 }

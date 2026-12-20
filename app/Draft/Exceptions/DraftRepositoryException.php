@@ -10,4 +10,12 @@ class DraftRepositoryException extends \Exception
     {
         return new self('Draft with ' . $id . ' was not found using current storage');
     }
+
+    /**
+     * @param array<string> $files
+     */
+    public static function notDeleted(array $files): self
+    {
+        return new self('Could not delete ' . implode(', ', $files));
+    }
 }

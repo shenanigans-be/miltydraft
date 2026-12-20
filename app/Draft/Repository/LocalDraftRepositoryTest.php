@@ -50,6 +50,38 @@ class LocalDraftRepositoryTest extends TestCase
         $this->assertSame($draft->currentPlayerId->value, $data['draft']['current']);
     }
 
+    #[Test]
+    #[DataProviderExternal(TestDrafts::class, 'provideSingleTestDraft')]
+    public function itCanListDraftIds($data): void
+    {
+        $repository = new LocalDraftRepository();
+        $ids = ['20250115_00000000000000aa', '65f000000a0aa'];
+
+        foreach ($ids as $id) {
+            $repository->save(Draft::fromJson([...$data, 'id' => $id]));
+            $this->draftsToCleanUp[] = $id;
+        }
+
+        // other tests might be saving drafts at the same time
+        $this->assertSame($ids, array_values(array_intersect($repository->listIds(), $ids)));
+    }
+
+    #[Test]
+    #[DataProviderExternal(TestDrafts::class, 'provideSingleTestDraft')]
+    public function itCanDeleteMultipleDrafts($data): void
+    {
+        $repository = new LocalDraftRepository();
+        $ids = ['20250115_00000000000000ba', '20250115_00000000000000bb', '20250115_00000000000000bc'];
+        foreach ($ids as $id) {
+            $repository->save(Draft::fromJson([...$data, 'id' => $id]));
+        }
+        $this->draftsToCleanUp[] = $ids[2];
+
+        $repository->deleteMany([$ids[0], $ids[1]]);
+
+        $this->assertSame([$ids[2]], array_values(array_intersect($repository->listIds(), $ids)));
+    }
+
     #[After]
     protected function cleanupAfterTests(): void
     {

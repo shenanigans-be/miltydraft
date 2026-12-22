@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\RequestHandlers;
 
-use App\Draft\DraftLifespan;
+use App\Draft\DraftId;
 use App\Http\HttpResponse;
 
 class HandleViewDraftRequest extends DraftRequestHandler
@@ -17,7 +17,7 @@ class HandleViewDraftRequest extends DraftRequestHandler
             return $this->error('Draft not found', 404, true);
         }
 
-        $lifespan = DraftLifespan::fromDraftId($draft->id);
+        $lifespan = DraftId::fromString($draft->id)->lifespan();
 
         return $this->html(
             'templates/draft.php',

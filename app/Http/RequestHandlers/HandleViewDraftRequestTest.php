@@ -33,6 +33,15 @@ class HandleViewDraftRequestTest extends RequestHandlerTestCase
         $this->assertNotSame(HtmlResponse::CONTENT_TYPE, $response->code);
     }
 
+    #[Test]
+    public function itLinksToTheReport(): void
+    {
+        $html = $this->handleRequest(['id' => $this->testDraft->id])->getBody();
+
+        $this->assertStringContainsString('d/' . $this->testDraft->id . '/report"', $html);
+        $this->assertStringContainsString('Download a report of this draft', $html);
+    }
+
     private function viewDraftCreatedOn(\DateTimeImmutable $createdOn): string
     {
         // the date is part of the id, so replace the regular test draft (and have that one cleaned up instead)
@@ -52,7 +61,7 @@ class HandleViewDraftRequestTest extends RequestHandlerTestCase
 
         $this->assertStringContainsString('class="deletion-warning"', $html);
         $this->assertStringContainsString($createdOn->modify('+2 years')->format('F j, Y'), $html);
-        $this->assertStringContainsString('d/' . $this->testDraft->id . '/report"', $html);
+        $this->assertStringContainsString('d/' . $this->testDraft->id . '/report">Download a report</a>', $html);
     }
 
     #[Test]

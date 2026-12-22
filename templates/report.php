@@ -7,9 +7,9 @@
      * @var \App\Draft\Draft $draft
      */
 
-    use App\Draft\DraftLifespan;
+    use App\Draft\DraftId;
 
-    $createdOn = DraftLifespan::fromDraftId($draft->id)?->createdOn;
+    $createdOn = DraftId::fromString($draft->id)->lifespan()?->createdOn;
 
     // generate-map.js puts player names in the html as is, so they need to be escaped beforehand
     $mapData = $draft->toArray();
@@ -41,9 +41,19 @@
         th, td, li, strong { color: #16232c; }
         .created { text-align: center; }
 
+        #report-config p {
+            display: flex;
+            gap: 10px;
+            margin: 0;
+            padding: 6px 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        }
+        #report-config label, #report-config strong { width: 50%; padding: 0; font-size: 1em; }
+        #report-config hr { display: none; }
+
         @media (prefers-color-scheme: dark) {
             th, td, li, strong { color: #FEFCF8; }
-            th, td { border-color: rgba(255, 255, 255, 0.3); }
+            th, td, #report-config p { border-color: rgba(255, 255, 255, 0.3); }
         }
 
         @media print {

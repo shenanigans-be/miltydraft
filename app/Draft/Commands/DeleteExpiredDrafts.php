@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Draft\Commands;
 
-use App\Draft\DraftLifespan;
+use App\Draft\DraftId;
 use App\Draft\Repository\DraftRepository;
 use App\Shared\Command;
 
@@ -25,7 +25,7 @@ class DeleteExpiredDrafts implements Command
         $result = ['expired' => [], 'undatable' => []];
 
         foreach ($this->repository->listIds() as $id) {
-            $lifespan = DraftLifespan::fromDraftId($id);
+            $lifespan = DraftId::fromString($id)->lifespan();
 
             if ($lifespan == null) {
                 // never delete something if we don't know how old it is

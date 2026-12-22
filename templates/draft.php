@@ -259,6 +259,7 @@
                     <div id="log-content"></div>
                     <br>
                     <button class="undo-last-action">Undo last action</button>
+                    <a class="btn" href="<?= url('d/' . $draft->id . '/report') ?>">Download a report of this draft</a>
                 </div>
             </div>
             <div class="tab" id="session">

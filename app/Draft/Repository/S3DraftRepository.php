@@ -10,12 +10,15 @@ use Aws\S3\S3Client;
 
 class S3DraftRepository implements DraftRepository
 {
+    // limit set by the S3 API
+    private const MAX_DELETES_PER_REQUEST = 1000;
+
     private readonly S3Client $client;
     private readonly string $bucket;
 
-    public function __construct()
+    public function __construct(?S3Client $client = null)
     {
-        $this->client = new S3Client([
+        $this->client = $client ?? new S3Client([
             'version' => 'latest',
             // @todo fix this?
             'region' => 'us-east-1',
@@ -65,5 +68,43 @@ class S3DraftRepository implements DraftRepository
             'Bucket' => $this->bucket,
             'Key' => $this->draftKey($id),
         ]);
+    }
+
+    public function deleteMany(array $ids): void
+    {
+        foreach (array_chunk($ids, self::MAX_DELETES_PER_REQUEST) as $chunk) {
+            $result = $this->client->deleteObjects([
+                'Bucket' => $this->bucket,
+                'Delete' => [
+                    'Objects' => array_map(fn (string $id) => ['Key' => $this->draftKey($id)], $chunk),
+                    'Quiet' => true,
+                ],
+            ]);
+
+            // failures of individual files don't make the request itself fail
+            if (! empty($result['Errors'])) {
+                throw DraftRepositoryException::notDeleted(array_column($result['Errors'], 'Key'));
+            }
+        }
+    }
+
+    public function listIds(): array
+    {
+        $ids = [];
+        // a single request returns 1000 objects at most, the paginator fetches all of them
+        $pages = $this->client->getPaginator('ListObjectsV2', [
+            'Bucket' => $this->bucket,
+            'Prefix' => 'draft_',
+        ]);
+
+        foreach ($pages as $page) {
+            foreach ($page['Contents'] ?? [] as $object) {
+                if (preg_match('/^draft_(.+)\.json$/', $object['Key'], $matches)) {
+                    $ids[] = $matches[1];
+                }
+            }
+        }
+
+        return $ids;
     }
 }

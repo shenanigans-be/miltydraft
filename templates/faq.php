@@ -41,9 +41,10 @@
             The optimal value of a system, then, is just the total of all the planet's optimal values.
         </p>
 
-        <h4>How long can my draft stay online?</h4>
+        <h4>How long can my draft stay online? or, alternatively: What the hell, where did my draft go?</h4>
         <p>
-            Well, that kind of depends on how popular this gets. Hosting isn't free, sadly, so I'm planning to weed out drafts older than one year every so often.
+            Drafts older than 2 years are deleted. You can download a copy of your draft data as a single html-page at any point. <br >
+            And when I say deleted I mean it's actually deleted. I'm not keeping copies around to spy on people. I'm not Mark Zuckerberg.
         </p>
 
         <h4>Can I help?</h4>

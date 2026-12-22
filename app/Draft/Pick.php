@@ -22,6 +22,20 @@ class Pick
         );
     }
 
+    /**
+     * Human-readable version of what was picked
+     */
+    public function description(): string
+    {
+        return match($this->category) {
+            PickCategory::FACTION => $this->pickedOption,
+            PickCategory::SLICE => 'Slice ' . ((int) $this->pickedOption + 1),
+            PickCategory::POSITION => $this->pickedOption == '0'
+                ? 'Speaker'
+                : ordinal((int) $this->pickedOption + 1) . ' position',
+        };
+    }
+
     public function toArray(): array
     {
         return [

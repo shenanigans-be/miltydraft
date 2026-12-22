@@ -41,6 +41,16 @@ You only need to trust that authority once: it's stored in the `caddy-data` Dock
 
 If you ever remove the volume (e.g. `docker compose down -v`), a new certificate authority is generated and you'll need to repeat these steps.
 
+### Cleaning up old drafts
+
+Drafts are deleted when they're 2 years old. From 18 months onwards, the draft page shows a warning with the deletion date and a link to download a report.
+
+The actual deleting is done by a script that should be run daily by a scheduled task:
+
+`docker compose exec app php bin/delete-expired-drafts.php`
+
+Add `--dry-run` to list the drafts that would be deleted, without deleting anything.
+
 ### Libraries and Dependencies
 
 Frontend runs on vanilla JS/jQuery (I'm aware jQuery is a bit of a blast from the past at this point; sue me and/or change it and PR me if you want) and the Back-end is vanilla PHP.
@@ -54,3 +64,8 @@ To make this app as lean and mean (and easy to understand for anyone) as possibl
 2. A JSON config file is created (either locally or remotely, depending on .env settings) with a unique ID
 3. That Draft ID is also the Draft URL: APP_URL/d/{draft-id} (URL rewriting is done via Caddy locally)
 4. Players (or the Admin) make draft choices, which updates the draft json file (with very loose security, since we're assuming a very low amount of bad actors)
+
+### Open source contributions and AI usage
+
+AI-assisted development is just kind of the industry-standard at this point, so your claude is allowed to make PRs, but
+please review anything before submitting. Don't let me be the first human person that looks at your code.

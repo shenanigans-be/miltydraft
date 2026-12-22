@@ -64,3 +64,8 @@ To make this app as lean and mean (and easy to understand for anyone) as possibl
 2. A JSON config file is created (either locally or remotely, depending on .env settings) with a unique ID
 3. That Draft ID is also the Draft URL: APP_URL/d/{draft-id} (URL rewriting is done via Caddy locally)
 4. Players (or the Admin) make draft choices, which updates the draft json file (with very loose security, since we're assuming a very low amount of bad actors)
+
+### Open source contributions and AI usage
+
+AI-assisted development is just kind of the industry-standard at this point, so your claude is allowed to make PRs, but
+please review anything before submitting. Don't let me be the first human person that looks at your code.

@@ -13,22 +13,30 @@ class S3DraftRepository implements DraftRepository
     // limit set by the S3 API
     private const MAX_DELETES_PER_REQUEST = 1000;
 
-    private readonly S3Client $client;
-    private readonly string $bucket;
+    public function __construct(
+        private readonly S3Client $client,
+        private readonly string $bucket,
+    ) {
+    }
 
-    public function __construct(?S3Client $client = null)
+    /**
+     * Reads the connection from env vars, optionally prefixed (e.g. FALLBACK_ for FALLBACK_BUCKET)
+     */
+    public static function fromEnv(string $prefix = ''): self
     {
-        $this->client = $client ?? new S3Client([
-            'version' => 'latest',
-            // @todo fix this?
-            'region' => 'us-east-1',
-            'endpoint' => 'https://' . env('REGION') . '.digitaloceanspaces.com',
-            'credentials' => [
-                'key' => env('ACCESS_KEY'),
-                'secret' => env('ACCESS_SECRET'),
-            ],
-        ]);
-        $this->bucket = env('BUCKET');
+        return new self(
+            new S3Client([
+                'version' => 'latest',
+                'region' => env($prefix . 'REGION'),
+                'endpoint' => env($prefix . 'ENDPOINT'),
+                'use_path_style_endpoint' => filter_var(env($prefix . 'USE_PATH_STYLE_ENDPOINT', false), FILTER_VALIDATE_BOOL),
+                'credentials' => [
+                    'key' => env($prefix . 'ACCESS_KEY'),
+                    'secret' => env($prefix . 'ACCESS_SECRET'),
+                ],
+            ]),
+            env($prefix . 'BUCKET'),
+        );
     }
 
     protected function draftKey(string $id): string

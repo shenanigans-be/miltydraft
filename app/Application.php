@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App;
 
 use App\Draft\Repository\DraftRepository;
+use App\Draft\Repository\FallbackDraftRepository;
 use App\Draft\Repository\LocalDraftRepository;
 use App\Draft\Repository\S3DraftRepository;
 use App\Http\ErrorResponse;
@@ -30,7 +31,12 @@ final class Application
     public function __construct()
     {
         if (env('STORAGE', ' local') == 'spaces') {
-            $this->repository = new S3DraftRepository();
+            $repository = S3DraftRepository::fromEnv();
+            // @todo remove once all drafts are copied from the old storage
+            if (env('FALLBACK_BUCKET') !== null) {
+                $repository = new FallbackDraftRepository($repository, S3DraftRepository::fromEnv('FALLBACK_'));
+            }
+            $this->repository = $repository;
         } else {
             $this->repository = new LocalDraftRepository();
         }

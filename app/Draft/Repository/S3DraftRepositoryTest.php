@@ -10,8 +10,6 @@ use Aws\CommandInterface;
 use Aws\MockHandler;
 use Aws\Result;
 use Aws\S3\S3Client;
-use PHPUnit\Framework\Attributes\After;
-use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
@@ -23,18 +21,6 @@ class S3DraftRepositoryTest extends TestCase
 {
     /** @var array<CommandInterface> */
     private array $commands = [];
-
-    #[Before]
-    public function setupBucket(): void
-    {
-        $_ENV['BUCKET'] = 'test-bucket';
-    }
-
-    #[After]
-    public function unsetBucket(): void
-    {
-        unset($_ENV['BUCKET']);
-    }
 
     private function repositoryWithResponses(array ...$responses): S3DraftRepository
     {
@@ -52,7 +38,7 @@ class S3DraftRepositoryTest extends TestCase
             'region' => 'us-east-1',
             'credentials' => ['key' => 'fake', 'secret' => 'fake'],
             'handler' => $handler,
-        ]));
+        ]), 'test-bucket');
     }
 
     #[Test]

@@ -19,23 +19,20 @@ class S3DraftRepository implements DraftRepository
     ) {
     }
 
-    /**
-     * Reads the connection from env vars, optionally prefixed (e.g. FALLBACK_ for FALLBACK_BUCKET)
-     */
-    public static function fromEnv(string $prefix = ''): self
+    public static function fromEnv(): self
     {
         return new self(
             new S3Client([
                 'version' => 'latest',
-                'region' => env($prefix . 'REGION'),
-                'endpoint' => env($prefix . 'ENDPOINT'),
-                'use_path_style_endpoint' => filter_var(env($prefix . 'USE_PATH_STYLE_ENDPOINT', false), FILTER_VALIDATE_BOOL),
+                'region' => env('REGION'),
+                'endpoint' => env('ENDPOINT'),
+                'use_path_style_endpoint' => filter_var(env('USE_PATH_STYLE_ENDPOINT', false), FILTER_VALIDATE_BOOL),
                 'credentials' => [
-                    'key' => env($prefix . 'ACCESS_KEY'),
-                    'secret' => env($prefix . 'ACCESS_SECRET'),
+                    'key' => env('ACCESS_KEY'),
+                    'secret' => env('ACCESS_SECRET'),
                 ],
             ]),
-            env($prefix . 'BUCKET'),
+            env('BUCKET'),
         );
     }
 
